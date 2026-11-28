@@ -6,7 +6,7 @@ metadata:
   labels:
     app: gitops-nginx
 spec:
-  replicas: 5
+  replicas: 3
   selector:
     matchLabels:
       app: gitops-nginx
