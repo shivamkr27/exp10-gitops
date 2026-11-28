@@ -33,12 +33,14 @@ while ((Get-Date) -lt $healedDeadline) {
 }
 
 if ($detectedAt) {
+    $healedAtUtc = if ($healedAt) { $healedAt.ToUniversalTime().ToString("o") } else { $null }
+    $correctionSeconds = if ($healedAt) { [math]::Round(($healedAt - $driftStart).TotalSeconds, 2) } else { $null }
     [pscustomobject]@{
         DriftStartUtc = $driftStart.ToUniversalTime().ToString("o")
         DetectedAtUtc = $detectedAt.ToUniversalTime().ToString("o")
         DetectionSeconds = [math]::Round(($detectedAt - $driftStart).TotalSeconds, 2)
-        HealedAtUtc = $healedAt?.ToUniversalTime().ToString("o")
-        CorrectionSeconds = if ($healedAt) { [math]::Round(($healedAt - $driftStart).TotalSeconds, 2) } else { $null }
+        HealedAtUtc = $healedAtUtc
+        CorrectionSeconds = $correctionSeconds
     } | ConvertTo-Json
 } else {
     Write-Error "Argo CD did not detect drift within 300 seconds."
