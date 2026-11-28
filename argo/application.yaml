@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: REPLACE_WITH_GITHUB_REPOSITORY_URL
+    repoURL: https://github.com/shivamkr27/exp10-gitops.git
     targetRevision: HEAD
     path: manifests
   destination:
